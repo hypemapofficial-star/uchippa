@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>うちっぱ｜スマホを後ろに置くだけ</title>
+<meta name="claude:search" content="ゴルフ練習アプリ「うちっぱ」の広告用ページの見本。一番上にスマホと打席を並べた動画、その下に判定・飛距離・AIコーチの画面、料金とよくある質問、ダウンロードのボタン。黒い地に緑のボタンのアプリ紹介ページ。">
+<meta name="description" content="打ちっぱなしでスマホを後ろに置くだけ。打った瞬間、1球ずつ AI がフォームを診断。iPhone 用・無料。">
+<meta name="apple-itunes-app" content="app-id=6834799252">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="うちっぱ｜スマホを後ろに置くだけ">
+<meta property="og:description" content="打った瞬間、1球ずつ AI がフォームを診断">
+<meta property="og:image" content="https://hypemapofficial-star.github.io/uchippa/lp/hero.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="lp/hero2.jpg">
+<style>
+:root{
+  --bg:#0a0c0b; --bg2:#121614; --line:rgba(255,255,255,.1);
+  --tx:#f5f7f6; --sub:rgba(245,247,246,.62);
+  --g:#22c55e; --g-d:#15803d; --y:#ffd60a; --r:#ff453a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;line-height:1.65;letter-spacing:.02em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.w{max-width:440px;margin:0 auto;padding:0 24px}
+
+/* ── ボタン ── */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border-radius:16px;background:var(--g);color:#04210f;font-weight:800;font-size:18px;letter-spacing:.04em;box-shadow:0 10px 30px -8px rgba(34,197,94,.55),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.note{margin-top:10px;text-align:center;font-size:12px;color:var(--sub)}
+
+/* ── いちばん上の帯（いつも出る） ── */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top{background:rgba(10,12,11,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.top.solid{background:rgba(10,12,11,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:var(--line)}
+.top .w{display:flex;align-items:center;gap:10px;height:56px}
+.top img{width:32px;height:32px;border-radius:8px}
+.top b{flex:1;font-size:16px;letter-spacing:.06em}
+.get{height:32px;padding:0 16px;border-radius:16px;background:var(--g);color:#04210f;font-size:14px;font-weight:800;display:inline-flex;align-items:center}
+
+/* ── 最初の画面：スマホと打席の 2 画面 ── */
+.hero{padding-top:calc(56px + env(safe-area-inset-top))}
+.hero .vid{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1}
+.hero .vid video,.hero .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .in{padding:6px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--y);letter-spacing:.08em}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--y)}
+h1{font-size:clamp(30px,9.4vw,40px);line-height:1.18;font-weight:800;letter-spacing:.01em;margin:8px 0 8px}
+.lead{font-size:15px;color:rgba(245,247,246,.8);margin-bottom:16px}
+
+/* ── 中身 ── */
+section{padding:88px 0 0}
+.k{font-size:12px;font-weight:800;color:var(--g);letter-spacing:.14em}
+h2{font-size:30px;line-height:1.3;font-weight:800;margin:10px 0 14px}
+.p{font-size:15px;color:var(--sub)}
+
+/* iPhone の枠 */
+.phone{position:relative;width:74%;max-width:290px;margin:36px auto 0;border-radius:44px;padding:10px;background:linear-gradient(145deg,#2b2f2d,#0e100f);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.06)}
+.phone img{width:100%;border-radius:35px}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;left:50%;top:55%;width:120%;height:70%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(34,197,94,.22),transparent);z-index:-1}
+
+/* 2 つ並べる：打席と画面 */
+
+/* 大きな数字 */
+.fine{font-size:11px;color:var(--sub);margin-top:6px}
+
+/* 3 つの数 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:18px 0;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:24px;font-weight:800}
+.stats span{font-size:11px;color:var(--sub)}
+.stats i{font-style:normal}
+
+/* 使い方 */
+.steps{margin-top:28px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step em{grid-row:span 2;font-style:normal;font-size:34px;font-weight:200;color:var(--g);line-height:1}
+.step b{font-size:17px}
+.step span{font-size:13px;color:var(--sub)}
+
+/* 料金 */
+.plans{display:grid;gap:12px;margin-top:28px}
+.plan{border-radius:20px;padding:22px;background:var(--bg2);border:1px solid var(--line)}
+.plan.pro{background:linear-gradient(160deg,#173d27,#0f1a14 70%);border-color:rgba(34,197,94,.45)}
+.plan .h{display:flex;justify-content:space-between;align-items:baseline}
+.plan .h b{font-size:16px}
+.plan .h span{font-size:24px;font-weight:800}
+.plan .h span small{font-size:12px;color:var(--sub);font-weight:600}
+.plan ul{list-style:none;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px;color:rgba(245,247,246,.85)}
+.plan li{display:flex;gap:6px;align-items:center}
+.plan li::before{content:"";width:14px;height:14px;flex:none;background:var(--g);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.plan .sm{margin-top:12px;font-size:12px;color:var(--sub)}
+
+/* 質問 */
+.faq{margin-top:20px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:16px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{font-size:14px;color:var(--sub);padding:0 0 20px}
+
+/* 最後 */
+.end{position:relative;margin-top:96px;padding:72px 0 40px;text-align:center;overflow:hidden}
+.end::before{content:"";position:absolute;inset:0;background:url(lp/hero.jpg) center 30%/cover;filter:blur(24px) brightness(.35);transform:scale(1.2)}
+.end .w{position:relative}
+.end img.icon{width:88px;height:88px;border-radius:22px;margin:0 auto 18px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.end h2{margin-bottom:24px}
+footer{text-align:center;font-size:11px;color:var(--sub);padding:28px 0 120px}
+
+/* 下：最初のボタンが見えなくなったら出る */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(10,12,11,0),rgba(10,12,11,.92) 35%);transform:translateY(120%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.bar.on{transform:none}
+.bar .btn{height:56px;font-size:17px}
+
+
+/* 飛距離：線が伸びて、数字が数え上がる */
+.fly{position:relative;margin-top:22px;border-radius:24px;background:radial-gradient(120% 90% at 50% 100%,#123a22,#0d1410 70%);border:1px solid var(--line);padding:18px 12px 6px;overflow:hidden}
+.fly .num{display:flex;align-items:baseline;gap:6px;padding:0 8px}
+.fly .num b{font-size:76px;line-height:1;font-weight:800;color:var(--y);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fly .num small{font-size:18px;font-weight:800}
+.fly .num span{margin-left:auto;font-size:13px;color:var(--sub);font-weight:700}
+.fly svg{width:100%;display:block}
+#arc{stroke-dasharray:420;stroke-dashoffset:420;filter:drop-shadow(0 0 6px rgba(255,69,58,.7))}
+#land,#ring{opacity:0}
+.go #arc{transition:stroke-dashoffset 1.6s cubic-bezier(.3,.1,.3,1);stroke-dashoffset:0}
+.go #land{opacity:1;transition:opacity .2s 1.55s}
+.go #ring{animation:ring 1.4s 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+
+/* コーチ：1 文字ずつ打つ */
+.chat{margin-top:24px;border-radius:24px;background:#f5f7f6;color:#111;padding:20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.who{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#555}
+.bot{width:38px;height:42px}
+.chat dl{display:grid;grid-template-columns:56px 1fr;gap:10px 10px;margin-top:14px;align-items:baseline}
+.chat dt{font-size:12px;font-weight:700;color:#15803d}
+.chat dd{font-size:17px;font-weight:800;min-height:1.5em}
+.chat dd.hi{font-size:26px;color:#15803d}
+.chat dd.sm{font-size:14px;font-weight:600;color:#555;margin-top:-6px}
+.chat dd.typing::after{content:"";display:inline-block;width:2px;height:1em;background:#22c55e;margin-left:2px;vertical-align:-2px;animation:blink .6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ボタンに光が走る */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 3.6s 1.2s ease-in-out infinite}
+@keyframes sheen{0%{left:-60%}35%,100%{left:130%}}
+
+/* 少しずつ出る */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn::after,#ring{animation:none}#arc{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="w">
+  <img src="icon.png" alt="">
+  <b>うちっぱ</b>
+  <a class="get dl" href="https://apps.apple.com/app/apple-store/id6834799252?pt=129494628&amp;mt=8&amp;ct=ig_ad">入手</a>
+</div></header>
+
+<div class="hero">
+  <div class="vid">
+    <img src="lp/hero2.jpg" alt="">
+    <video src="lp/hero2.mp4" poster="lp/hero2.jpg" autoplay muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="in"><div class="w">
+    <div class="eyebrow">App Store スポーツ 最高49位</div>
+    <h1>打った瞬間、<br>スマホが判定。</h1>
+    <p class="lead">後ろに置くだけ。1球ずつ AI がフォームを診断。</p>
+    <a class="btn dl" id="hero" href="https://apps.apple.com/app/apple-store/id6834799252?pt=129494628&amp;mt=8&amp;ct=ig_ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>無料でダウンロード</a>
+    <p class="note" id="iab">iPhone 用・App Store が開きます</p>
+  </div></div>
+</div>
+
+<div class="w">
+
+<section class="rv">
+  <div class="k">判定</div>
+  <h2>大きな字で、<br>打席から読める。</h2>
+  <p class="p">球筋を追って、まっすぐ・右へ・左へを判定。スマホに触らずに、次の球へ。</p>
+  <div class="glow"><div class="phone"><img src="lp/good.jpg" alt="判定の画面" loading="lazy"></div></div>
+</section>
+
+<section class="rv" id="fly">
+  <div class="k">飛距離</div>
+  <h2>ドライバーの<br>飛距離と弾道。</h2>
+  <div class="fly">
+    <div class="num"><b id="yd">0</b><small>ヤード</small><span id="ht">高さ 18m</span></div>
+    <svg viewBox="0 0 340 210" aria-hidden="true">
+      <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22c55e" stop-opacity=".32"/><stop offset="1" stop-color="#22c55e" stop-opacity=".06"/></linearGradient></defs>
+      <path d="M16 152 300 82 340 134 56 204 Z" fill="url(#gr)"/>
+      <g stroke="rgba(255,255,255,.22)" fill="none"><path d="M73 138 L113 190"/><path d="M130 124 L170 176"/><path d="M186 110 L226 162"/><path d="M243 96 L283 148"/></g>
+      <path d="M36 178 L320 108" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>
+      <g fill="rgba(255,255,255,.55)" font-size="10" font-weight="700"><text x="116" y="200">50</text><text x="173" y="186">100</text><text x="229" y="172">150</text><text x="286" y="158">200</text></g>
+      <path id="arc" d="M36 178 C 110 -6, 236 -14, 297 124" fill="none" stroke="#ff453a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="36" cy="178" r="5" fill="#fff"/>
+      <circle id="land" cx="297" cy="124" r="5" fill="#ff453a"/>
+      <circle id="ring" cx="297" cy="124" r="5" fill="none" stroke="#ff453a" stroke-width="2"/>
+    </svg>
+  </div>
+  <p class="fine">20 ヤード前後のずれがあります</p>
+  <div class="glow"><div class="phone"><img src="lp/dist.jpg" alt="飛距離と3Dの弾道" loading="lazy"></div></div>
+</section>
+
+<section class="rv" id="coach">
+  <div class="k">AI コーチ</div>
+  <h2>直す所は、<br>1つだけ。</h2>
+  <p class="p">ミスの原因をフォームから見つけて、次に意識することを 1つ出します。</p>
+  <div class="chat">
+    <div class="who"><svg xmlns="http://www.w3.org/2000/svg" viewBox="260 50 160 175" class="bot" aria-hidden="true">
+  
+  <path d="M340 74 L340 90" fill="none" stroke="#C7C7CC" stroke-width="3"/>
+  <circle cx="340" cy="68" r="6" fill="#1B8A3C"/>
+  <rect x="275" y="118" width="10" height="26" rx="5" fill="#C7C7CC"/>
+  <rect x="395" y="118" width="10" height="26" rx="5" fill="#C7C7CC"/>
+  <rect x="312" y="174" width="56" height="38" rx="14" fill="#FFFFFF" stroke="#C7C7CC" stroke-width="3"/>
+  <rect x="285" y="88" width="110" height="86" rx="24" fill="#FFFFFF" stroke="#C7C7CC" stroke-width="3"/>
+  <rect x="299" y="104" width="82" height="50" rx="16" fill="#1C1C1E"/>
+  <circle cx="322" cy="122" r="6" fill="#4ADE80"/>
+  <circle cx="358" cy="122" r="6" fill="#4ADE80"/>
+  <circle cx="309" cy="138" r="5" fill="#F7B2B2"/>
+  <circle cx="371" cy="138" r="5" fill="#F7B2B2"/>
+  <path d="M331 138 Q340 146 349 138" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<span>AI コーチ</span></div>
+    <dl>
+      <dt>球筋</dt><dd data-t="右に出た"></dd>
+      <dt>直す所</dt><dd data-t="打つ時に頭の高さが変わっている"></dd>
+      <dt>直し方</dt><dd class="hi" data-t="頭を残す"></dd>
+      <dt></dt><dd class="sm" data-t="球の右側を見続ける"></dd>
+    </dl>
+  </div>
+  <p class="fine">アプリが実際に出した言葉です</p>
+  <div class="stats">
+    <div><b><i data-n="1">0</i>球</b><span>ごとに判定</span></div>
+    <div><b><i data-n="34">0</i></b><span>ドリル</span></div>
+    <div><b>0回</b><span>スマホに触る</span></div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="k">使い方</div>
+  <h2>置いて、打つだけ。</h2>
+  <div class="steps">
+    <div class="step"><em>1</em><b>後ろの椅子に置く</b><span>画面の点線の丸をボールに合わせる</span></div>
+    <div class="step"><em>2</em><b>いつも通り打つ</b><span>球は打球音で数える</span></div>
+    <div class="step"><em>3</em><b>結果を見る</b><span>判定・飛距離・直し方が画面に出る</span></div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="k">料金</div>
+  <h2>まずは、無料で。</h2>
+  <div class="plans">
+    <div class="plan"><div class="h"><b>無料</b><span>¥0</span></div>
+      <ul><li>1球ずつ判定</li><li>散らばり</li><li>上達のグラフ</li><li>練習の動画</li></ul></div>
+    <div class="plan pro"><div class="h"><b>プレミアム</b><span>¥680<small> / 月</small></span></div>
+      <ul><li>AI コーチ</li><li>飛距離と弾道</li><li>良い球と悪い球の比較</li><li>赤い線と共有</li></ul>
+      <p class="sm">月は 1週間 無料・年 ¥4,800</p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="k">よくある質問</div>
+  <div class="faq">
+    <details><summary>本当に置くだけ？</summary><p>はい。打席の後ろの椅子にスマホを立てかけて、点線の丸をボールに合わせるだけです。</p></details>
+    <details><summary>Android で使えますか？</summary><p>今は iPhone だけです。</p></details>
+    <details><summary>左打ちでも使える？</summary><p>使えます。マイページで左打ちを選んでください。</p></details>
+    <details><summary>やめたい時は？</summary><p>iPhone の設定 ＞ Apple アカウント ＞ サブスクリプション から、いつでも解約できます。</p></details>
+  </div>
+</section>
+
+</div>
+
+<div class="end"><div class="w">
+  <img class="icon" src="icon.png" alt="">
+  <h2>次の練習から、<br>置くだけ。</h2>
+  <a class="btn dl" href="https://apps.apple.com/app/apple-store/id6834799252?pt=129494628&amp;mt=8&amp;ct=ig_ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>無料でダウンロード</a>
+  <p class="note">iPhone 用</p>
+</div></div>
+
+<footer><a href="privacy.html">プライバシー</a>　© 2026 うちっぱ</footer>
+
+<div class="bar" id="bar"><div class="w"><a class="btn dl" href="https://apps.apple.com/app/apple-store/id6834799252?pt=129494628&amp;mt=8&amp;ct=ig_ad">無料でダウンロード</a></div></div>
+
+<script>
+// ページの住所に ?ct=tt_ad などがあれば、App Store の目印をそれに替える（無ければ ig_ad）
+const ct=(new URLSearchParams(location.search).get('ct')||'').replace(/[^a-z0-9_]/gi,'').slice(0,40);
+if(ct)document.querySelectorAll('.dl').forEach(a=>a.href=a.href.replace('ct=ig_ad','ct='+ct));
+if(/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|Line\//i.test(navigator.userAgent))
+  document.getElementById('iab').textContent='開かない時は 右上の「･･･」→「外部ブラウザで開く」';
+const top_=document.getElementById('top'),bar=document.getElementById('bar'),hero=document.getElementById('hero');
+const endBtn=document.querySelector('.end .btn');
+const onScroll=()=>{top_.classList.toggle('solid',scrollY>40);const r=hero.getBoundingClientRect();bar.classList.toggle('on',(r.bottom<0||r.top>innerHeight-20)&&endBtn.getBoundingClientRect().top>innerHeight)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const once=(el,fn)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.45});o.observe(el)};
+const count=(el,to,ms)=>{if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const fly=document.querySelector('.fly');
+once(fly,()=>{fly.classList.add('go');count(document.getElementById('yd'),224,1600)});
+const chat=document.querySelector('.chat');
+once(chat,async()=>{for(const d of chat.querySelectorAll('dd')){const t=d.dataset.t;if(RM){d.textContent=t;continue}d.classList.add('typing');for(let i=1;i<=t.length;i++){d.textContent=t.slice(0,i);await new Promise(r=>setTimeout(r,45))}d.classList.remove('typing');await new Promise(r=>setTimeout(r,220))}});
+document.querySelectorAll('[data-n]').forEach(el=>once(el,()=>count(el,+el.dataset.n,1200)));
+
+</script>
+</body>
+</html>
